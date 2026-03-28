@@ -8,7 +8,10 @@ import {
   TrendingUp, Users, ShoppingBag, DollarSign, Activity, Package, Star, ArrowUpRight, Search, Menu
 } from 'lucide-react';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const rawApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE = rawApiUrl.endsWith('/api') 
+  ? rawApiUrl 
+  : `${rawApiUrl.replace(/\/$/, '')}/api`;
 const COLORS = [
   '#6366f1', '#8b5cf6', '#ec4899', '#f43f5e', '#f97316', 
   '#eab308', '#84cc16', '#22c55e', '#14b8a6', '#0ea5e9',
